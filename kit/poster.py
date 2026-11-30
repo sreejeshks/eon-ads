@@ -7,7 +7,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FD = os.environ.get("ML_FONTS", os.path.join(HERE, "fonts"))
 W, H = 1080, 1350
 WHITE = (249, 249, 249); BLUE = (0, 78, 114); NAVY = (9, 38, 52); ORANGE = (255, 110, 66)
-EMAIL = "eonadsmarketing@gmail.com"
+EMAIL = "booknow@majlislive.online"
+DOMAIN = "majlislive.online"
 _fc = {}
 def F(w, s):
     k = (w, s)
@@ -115,8 +116,14 @@ def poster(ev, bg_path):
     d.rectangle([0, fy, W, H], fill=NAVY)
     d.rectangle([0, fy, W, fy + 4], fill=ORANGE)
     envelope(d, 56, fy + 32, 40, 28, ORANGE)
-    d.text((112, fy + 47), EMAIL, font=F(700, 32), fill=WHITE, anchor="lm")
-    d.text((W - 56, fy + 47), "@majlis__event", font=F(400, 28), fill=(170, 195, 205), anchor="rm")
+    d.text((112, fy + 47), EMAIL, font=F(700, 30), fill=WHITE, anchor="lm")
+    # globe icon + domain on the right
+    gf = F(800, 30); gw = gf.getlength(DOMAIN)
+    gx = W - 56 - gw - 44; gy = fy + 47
+    d.ellipse([gx, gy - 15, gx + 30, gy + 15], outline=ORANGE, width=3)
+    d.ellipse([gx + 9, gy - 15, gx + 21, gy + 15], outline=ORANGE, width=2)
+    d.line([(gx + 1, gy), (gx + 29, gy)], fill=ORANGE, width=2)
+    d.text((W - 56, gy), DOMAIN, font=gf, fill=WHITE, anchor="rm")
     return img
 
 if __name__ == "__main__":

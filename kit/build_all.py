@@ -94,7 +94,7 @@ for i, ev in enumerate(evs, 1):
     where = ev["venue"] + (", " + ev["city"] if ev["city"] and ev["city"] not in ev["venue"] else "")
     cap = f"{em} {ev['title']}\n📅 {ev['date_line']}\n📍 {where}\n"
     if ev["price"]: cap += f"💰 {ev['price']}\n"
-    cap += f"\n{LINE.get(ev['rawcat'], '')} 🎟️ Book via the link in bio.\n\n📩 eonadsmarketing@gmail.com\n"
+    cap += f"\n{LINE.get(ev['rawcat'], '')} 🎟️ Book now at majlislive.online\n\n📩 booknow@majlislive.online\n"
     tags = ["#MajlisLive", tagify(ev["city"] + " Events") if ev["city"] else "#GCCEvents", tagify(ev["cat"].replace("'", "")),
             tagify((ev["country"] or "UAE") + " Events"), "#ThingsToDo"]
     ev["caption"] = cap + " ".join(dict.fromkeys(tags))
